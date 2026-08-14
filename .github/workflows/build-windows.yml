@@ -1,0 +1,29 @@
+name: Calculadora Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyInstaller
+        run: pip install pyinstaller
+
+      - name: Criar Calculadora.exe
+        run: pyinstaller --onefile --windowed --name Calculadora Main.py
+
+      - name: Disponibilizar Calculadora
+        uses: actions/upload-artifact@v4
+        with:
+          name: Calculadora-Windows
+          path: dist/Calculadora.exe
